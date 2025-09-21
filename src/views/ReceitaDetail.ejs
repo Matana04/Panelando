@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Detalhes da Receita</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      nav {
+        background-color: #f8f9fa;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      nav a {
+        margin-right: 15px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #333;
+      }
+      nav a:hover {
+        color: #007bff;
+      }
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 20px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .card h2 {
+        margin-top: 0;
+      }
+      .btn-voltar {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 12px;
+        background-color: #6c757d;
+        color: white;
+        border-radius: 4px;
+        text-decoration: none;
+      }
+      ul {
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/receitas/nova">Criar Receita</a>
+    </nav>
+
+    <h1>Detalhes da Receita 🍴</h1>
+
+    <% if (error) { %>
+    <p style="color: red"><%= error %></p>
+    <% } else if (receita) { %>
+    <div class="card">
+      <h2><%= receita.nome %></h2>
+      <p><strong>Classe:</strong> <%= receita.classe %></p>
+      <p><strong>Dificuldade:</strong> <%= receita.dificuldade %></p>
+      <p><strong>Tempo de Preparo:</strong> <%= receita.tempoPreparo %> min</p>
+
+      <h3>Ingredientes</h3>
+      <% if (receita.ingredientes && receita.ingredientes.length > 0) { %>
+      <ul>
+        <% receita.ingredientes.forEach(i => { %>
+        <li><%= i %></li>
+        <% }) %>
+      </ul>
+      <% } else { %>
+      <p>Nenhum ingrediente cadastrado.</p>
+      <% } %>
+
+      <h3>Modo de Preparo</h3>
+      <% if (receita.preparo && receita.preparo.length > 0) { %>
+      <ol>
+        <% receita.preparo.forEach(p => { %>
+        <li><%= p %></li>
+        <% }) %>
+      </ol>
+      <% } else { %>
+      <p>Nenhum passo cadastrado.</p>
+      <% } %>
+
+      <a class="btn-voltar" href="/">← Voltar</a>
+    </div>
+    <% } else { %>
+    <p>Nenhuma receita encontrada.</p>
+    <% } %>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Panelando 🍲</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      nav {
+        background-color: #f8f9fa;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      nav a {
+        margin-right: 15px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #333;
+      }
+      nav a:hover {
+        color: #007bff;
+      }
+      .search-bar {
+        margin-bottom: 20px;
+      }
+      .search-bar input {
+        padding: 5px;
+        width: 250px;
+      }
+      .search-bar button {
+        padding: 5px 10px;
+      }
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 15px;
+        width: 250px;
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .card h3 {
+        margin-top: 0;
+      }
+      .card button,
+      .card a {
+        margin-right: 5px;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-ver {
+        background-color: #4caf50;
+        color: white;
+      }
+      .btn-editar {
+        background-color: #2196f3;
+        color: white;
+      }
+      .btn-deletar {
+        background-color: #f44336;
+        color: white;
+      }
+      form {
+        display: inline;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Barra de navegação -->
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/receitas/nova">Criar Receita</a>
+    </nav>
+
+    <!-- Barra de busca -->
+    <div class="search-bar">
+      <form action="/" method="GET">
+        <input
+          type="text"
+          name="nome"
+          placeholder="Buscar receita..."
+          value="<%= queryNome || '' %>"
+        />
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+
+    <h1>Receitas 🍲</h1>
+
+    <% if (loading) { %>
+    <p>Carregando receitas...</p>
+    <% } else if (error) { %>
+    <p style="color: red">Erro: <%= error %></p>
+    <% } else if (receitas && receitas.length > 0) { %>
+    <div class="cards">
+      <% receitas.forEach(function(r){ %>
+      <div class="card">
+        <h3><%= r.nome %></h3>
+        <p><strong>Classe:</strong> <%= r.classe %></p>
+        <p><strong>Dificuldade:</strong> <%= r.dificuldade %></p>
+        <p><%= r.descricao || '' %></p>
+
+        <a class="btn-ver" href="/receitas/<%= r.id %>">Ver</a>
+        <a class="btn-editar" href="/receitas/<%= r.id %>/editar">Editar</a>
+        <form action="/receitas/<%= r.id %>?_method=DELETE" method="POST">
+          <button
+            class="btn-deletar"
+            type="submit"
+            onclick="return confirm('Deseja realmente deletar?')"
+          >
+            Deletar
+          </button>
+        </form>
+      </div>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <p>Nenhuma receita encontrada.</p>
+    <% } %>
+  </body>
+</html>

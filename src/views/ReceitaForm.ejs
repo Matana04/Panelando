@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= editar ? 'Editar' : 'Nova' %> Receita</title>
+  </head>
+  <body>
+    <h1><%= editar ? 'Editar Receita' : 'Nova Receita' %></h1>
+
+    <% if (error) { %>
+    <p style="color: red"><%= error %></p>
+    <% } %>
+
+    <form
+      action="<%= editar ? `/receitas/${receita.id}?_method=PUT` : '/receitas/nova' %>"
+      method="POST"
+    >
+      <label>
+        Nome:
+        <input
+          type="text"
+          name="nome"
+          value="<%= receita.nome || '' %>"
+          required
+        />
+      </label>
+      <br /><br />
+
+      <label>
+        Descrição:
+        <textarea name="descricao" rows="3">
+<%= receita.descricao || '' %></textarea
+        >
+      </label>
+      <br /><br />
+
+      <label>
+        Classe:
+        <input type="text" name="classe" value="<%= receita.classe || '' %>" />
+      </label>
+      <br /><br />
+
+      <label>
+        Dificuldade:
+        <input
+          type="number"
+          name="dificuldade"
+          min="1"
+          max="5"
+          value="<%= receita.dificuldade || '' %>"
+        />
+      </label>
+      <br /><br />
+
+      <label>
+        Tempo de Preparo (min):
+        <input
+          type="number"
+          name="tempoPreparo"
+          value="<%= receita.tempoPreparo || '' %>"
+        />
+      </label>
+      <br /><br />
+
+      <label>
+        Ingredientes (uma linha por item):
+        <textarea name="ingredientes" rows="5">
+<%= receita.ingredientes ? receita.ingredientes.join('\n') : '' %></textarea
+        >
+      </label>
+      <br /><br />
+
+      <label>
+        Modo de Preparo (uma linha por passo):
+        <textarea name="preparo" rows="5">
+<%= receita.preparo ? receita.preparo.join('\n') : '' %></textarea
+        >
+      </label>
+      <br /><br />
+
+      <button type="submit">
+        <%= editar ? 'Salvar Alterações' : 'Criar Receita' %>
+      </button>
+    </form>
+
+    <br />
+    <a href="/">Voltar para Lista</a>
+  </body>
+</html>

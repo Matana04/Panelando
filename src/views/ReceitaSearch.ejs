@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar Receita</title>
+</head>
+<body>
+  <h1>Buscar Receita</h1>
+
+  <form action="/receitas/buscar" method="GET">
+    <input 
+      type="text" 
+      name="nome" 
+      placeholder="Nome da receita" 
+      value="<%= nome || '' %>" 
+      required 
+    />
+    <button type="submit">Buscar</button>
+  </form>
+
+  <% if (resultado) { %>
+    <div>
+      <h2><%= resultado.nome %></h2>
+      <p><%= resultado.descricao %></p>
+      <a href="/receitas/<%= resultado._id %>">Ver detalhes</a>
+    </div>
+  <% } else if (typeof nome !== "undefined") { %>
+    <p>Nenhuma receita encontrada para "<%= nome %>".</p>
+  <% } %>
+</body>
+</html>
