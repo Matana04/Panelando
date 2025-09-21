@@ -1,0 +1,99 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #fff8ec;
+  color: #3d1f00;
+  padding: 0;
+  margin: 0;
+}
+
+/* Navbar */
+nav {
+  background-color: #ffeed6;
+  padding: 15px 20px;
+  border-bottom: 2px solid #f4c892;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: bold;
+  color: #6a3d12;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #e76f00;
+}
+
+/* Título da página */
+h1 {
+  text-align: center;
+  margin: 25px 0;
+  color: #6a3d12;
+}
+
+/* Card da receita */
+.card {
+  background-color: #fff;
+  border: 2px solid #f4c892;
+  border-radius: 12px;
+  padding: 25px;
+  max-width: 600px;
+  margin: 0 auto 30px auto;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  color: #3d1f00;
+}
+
+.card p {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.card h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #e76f00;
+}
+
+/* Listas */
+ul,
+ol {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+ul li,
+ol li {
+  margin-bottom: 6px;
+}
+
+/* Botão voltar */
+.btn-voltar {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #ff8c42;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-voltar:hover {
+  background-color: #e76f00;
+  transform: scale(1.05);
+}

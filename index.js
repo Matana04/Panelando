@@ -12,6 +12,7 @@ app.use(cors());
 app.use(express.json()); // para JSON (Postman, fetch, axios)
 app.use(express.urlencoded({ extended: true })); // para forms HTML
 app.use(methodOverride("_method")); // para PUT/DELETE via forms
+app.use(express.static("src"));
 
 // Configuração do EJS
 app.set("view engine", "ejs");

@@ -1,0 +1,101 @@
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #fff8ec;
+  color: #3d1f00;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- TÍTULO ---------- */
+h1 {
+  text-align: center;
+  margin: 25px 0;
+  font-size: 1.8rem;
+  color: #6a3d12;
+}
+
+/* ---------- FORM CONTAINER ---------- */
+form {
+  background-color: #fff;
+  border: 2px solid #f4c892;
+  border-radius: 16px;
+  padding: 30px 25px;
+  max-width: 650px;
+  margin: 0 auto 30px auto;
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- LABELS E INPUTS ---------- */
+form label {
+  font-weight: 600;
+  color: #3d1f00;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+form input,
+form textarea {
+  padding: 12px 14px;
+  border: 2px solid #f4c892;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+  background-color: #fffdf8;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #ff8c42;
+  box-shadow: 0 0 6px rgba(255, 140, 66, 0.3);
+}
+
+/* ---------- BOTÃO SUBMIT ---------- */
+form button {
+  padding: 14px;
+  background-color: #ff8c42;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.1s;
+}
+
+form button:hover {
+  background-color: #e76f00;
+  transform: translateY(-2px);
+}
+
+/* ---------- LINK VOLTAR ---------- */
+a.voltar {
+  display: block;
+  text-align: center;
+  margin: 10px auto 30px auto;
+  padding: 12px 18px;
+  background-color: #6c757d;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  width: fit-content;
+  transition: background-color 0.25s, transform 0.1s;
+}
+
+a.voltar:hover {
+  background-color: #495057;
+  transform: translateY(-2px);
+}
