@@ -15,14 +15,14 @@ export const Home = async (req, res) => {
       receitas = await prisma.receita.findMany();
     }
 
-    res.render("app", {
+    res.render("App", {
       receitas,
       loading: false,
       error: null,
       queryNome,
     });
   } catch (error) {
-    res.render("app", {
+    res.render("App", {
       receitas: [],
       loading: false,
       error: error.message,
@@ -40,21 +40,21 @@ export const buscarPorId = async (req, res) => {
     });
 
     if (!receita) {
-      return res.render("views/ReceitaDetail", {
+      return res.render("ReceitaDetail", {
         receita: null,
         error: "Receita não encontrada",
       });
     }
 
-    res.render("views/ReceitaDetail", { receita, error: null });
+    res.render("ReceitaDetail", { receita, error: null });
   } catch (error) {
-    res.render("views/ReceitaDetail", { receita: null, error: error.message });
+    res.render("ReceitaDetail", { receita: null, error: error.message });
   }
 };
 
 // Formulário para criar nova receita
 export const criarForm = (req, res) => {
-  res.render("views/ReceitaForm", {
+  res.render("ReceitaForm", {
     pagina: "form",
     receita: { ingredientes: [], preparo: [] },
     editar: false,
@@ -100,7 +100,7 @@ export const criar = async (req, res) => {
       ? error.message
       : "Ocorreu um erro ao salvar a receita. Verifique os campos e tente novamente.";
 
-    res.render("views/ReceitaForm", {
+    res.render("ReceitaForm", {
       pagina: "form",
       receita: req.body,
       editar: false,
@@ -118,7 +118,7 @@ export const editarForm = async (req, res) => {
     });
 
     if (!receita) {
-      return res.render("views/ReceitaForm", {
+      return res.render("ReceitaForm", {
         pagina: "form",
         receita: { ingredientes: [], preparo: [] },
         editar: true,
@@ -130,7 +130,7 @@ export const editarForm = async (req, res) => {
     receita.ingredientes = receita.ingredientes || [];
     receita.preparo = receita.preparo || [];
 
-    res.render("views/ReceitaForm", {
+    res.render("ReceitaForm", {
       pagina: "form",
       receita,
       editar: true,
@@ -142,7 +142,7 @@ export const editarForm = async (req, res) => {
       ? error.message
       : "Ocorreu um erro ao carregar a receita. Tente novamente.";
 
-    res.render("views/ReceitaForm", {
+    res.render("ReceitaForm", {
       pagina: "form",
       receita: { ingredientes: [], preparo: [] },
       editar: true,
@@ -217,7 +217,7 @@ export const atualizar = async (req, res) => {
       ? error.message
       : "Ocorreu um erro ao atualizar a receita. Verifique os campos e tente novamente.";
 
-    res.render("views/ReceitaForm", {
+    res.render("ReceitaForm", {
       pagina: "form",
       receita,
       editar: true,
