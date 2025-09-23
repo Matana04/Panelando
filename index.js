@@ -23,7 +23,7 @@ app.use("/css", express.static(path.join(__dirname, "src", "css")));
 
 // Configuração do EJS
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "src", "views")); // pasta onde ficam os .ejs
+app.set("views", path.join(__dirname, "views")); // pasta onde ficam os .ejs
 
 // Rotas principais
 app.use("/", RouterReceita);
