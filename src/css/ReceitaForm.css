@@ -1,4 +1,4 @@
-/* ---------- RESET ---------- */
+/* Reset básico */
 * {
   margin: 0;
   padding: 0;
@@ -13,7 +13,7 @@ body {
   margin: 0;
 }
 
-/* ---------- TÍTULO ---------- */
+/* TÍTULO */
 h1 {
   text-align: center;
   margin: 25px 0;
@@ -21,7 +21,7 @@ h1 {
   color: #6a3d12;
 }
 
-/* ---------- FORM CONTAINER ---------- */
+/* FORM CONTAINER */
 form {
   background-color: #fff;
   border: 2px solid #f4c892;
@@ -35,7 +35,7 @@ form {
   gap: 20px;
 }
 
-/* ---------- LABELS E INPUTS ---------- */
+/* LABELS E INPUTS */
 form label {
   font-weight: 600;
   color: #3d1f00;
@@ -62,7 +62,7 @@ form textarea:focus {
   box-shadow: 0 0 6px rgba(255, 140, 66, 0.3);
 }
 
-/* ---------- BOTÃO SUBMIT ---------- */
+/* BOTÃO SUBMIT */
 form button {
   padding: 14px;
   background-color: #ff8c42;
@@ -80,7 +80,7 @@ form button:hover {
   transform: translateY(-2px);
 }
 
-/* ---------- LINK VOLTAR ---------- */
+/* LINK VOLTAR */
 a.voltar {
   display: block;
   text-align: center;

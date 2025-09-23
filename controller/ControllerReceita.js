@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
-// 🟢 Página inicial / Dashboard (lista todas)
+// Página inicial / Dashboard (lista todas)
 export const Home = async (req, res) => {
   try {
     const queryNome = req.query.nome || "";
@@ -31,7 +31,7 @@ export const Home = async (req, res) => {
   }
 };
 
-// 🟢 Ver detalhes de uma receita
+// Ver detalhes de uma receita
 export const buscarPorId = async (req, res) => {
   try {
     const { id } = req.params;
@@ -52,7 +52,7 @@ export const buscarPorId = async (req, res) => {
   }
 };
 
-// 🟢 Formulário para criar nova receita
+// Formulário para criar nova receita
 export const criarForm = (req, res) => {
   res.render("views/ReceitaForm", {
     pagina: "form",
@@ -62,13 +62,13 @@ export const criarForm = (req, res) => {
   });
 };
 
-// 🟢 POST - criar nova receita
+// POST - criar nova receita
 export const criar = async (req, res) => {
   try {
     const tempoPreparo = Number(req.body.tempoPreparo);
     const dificuldade = Number(req.body.dificuldade);
 
-    // 🔹 validações
+    // validações
     if (
       !Number.isInteger(tempoPreparo) ||
       tempoPreparo < 1 ||
@@ -95,7 +95,7 @@ export const criar = async (req, res) => {
     await prisma.receita.create({ data });
     res.redirect("/");
   } catch (error) {
-    // 🔹 mensagem mais amigável
+    // mensagem mais amigável
     const friendly = /tempo|preparo|dificuldade/i.test(error.message)
       ? error.message
       : "Ocorreu um erro ao salvar a receita. Verifique os campos e tente novamente.";
@@ -109,7 +109,7 @@ export const criar = async (req, res) => {
   }
 };
 
-// 🟢 Formulário para editar receita
+// Formulário para editar receita
 export const editarForm = async (req, res) => {
   try {
     const { id } = req.params;
@@ -126,7 +126,7 @@ export const editarForm = async (req, res) => {
       });
     }
 
-    // 🔹 garantir arrays
+    // garantir arrays
     receita.ingredientes = receita.ingredientes || [];
     receita.preparo = receita.preparo || [];
 
@@ -137,7 +137,7 @@ export const editarForm = async (req, res) => {
       error: null,
     });
   } catch (error) {
-    // 🔹 mensagem mais amigável
+    // mensagem mais amigável
     const friendly = /tempo|preparo|dificuldade/i.test(error.message)
       ? error.message
       : "Ocorreu um erro ao carregar a receita. Tente novamente.";
@@ -151,7 +151,7 @@ export const editarForm = async (req, res) => {
   }
 };
 
-// 🟢 PUT - atualizar receita
+// PUT - atualizar receita
 export const atualizar = async (req, res) => {
   try {
     const { id } = req.params;
@@ -226,7 +226,7 @@ export const atualizar = async (req, res) => {
   }
 };
 
-// 🟢 DELETE - excluir receita
+// DELETE - excluir receita
 export const deletar = async (req, res) => {
   try {
     const { id } = req.params;
