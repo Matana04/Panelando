@@ -15,14 +15,14 @@ export const Home = async (req, res) => {
       receitas = await prisma.receita.findMany();
     }
 
-    res.render("app", {
+    res.render("App", {
       receitas,
       loading: false,
       error: null,
       queryNome,
     });
   } catch (error) {
-    res.render("app", {
+    res.render("App", {
       receitas: [],
       loading: false,
       error: error.message,
