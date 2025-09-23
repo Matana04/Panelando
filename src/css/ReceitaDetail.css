@@ -1,99 +1,106 @@
-/* Reset básico */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+/* Fundo parecido com a Home */
 body {
-  font-family: "Poppins", Arial, sans-serif;
-  background-color: #fff8ec;
-  color: #3d1f00;
-  padding: 0;
   margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8f0;
+  color: #333;
 }
 
-/* Navbar */
-nav {
-  background-color: #ffeed6;
-  padding: 15px 20px;
-  border-bottom: 2px solid #f4c892;
+/* Navbar (compacta) */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: #fff3e0;
+  padding: 10px 20px;
   display: flex;
-  gap: 20px;
   justify-content: center;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border-radius: 0 0 12px 12px;
+  z-index: 1000;
 }
-
-nav a {
+.navbar nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.navbar nav a {
   text-decoration: none;
-  font-weight: bold;
-  color: #6a3d12;
-  transition: color 0.2s;
+  font-weight: 600;
+  font-size: 15px;
+  color: #d35400;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.12s ease;
+}
+.navbar nav a:hover {
+  background: #ffd9b3;
+  color: #a84300;
+  transform: translateY(-2px);
 }
 
-nav a:hover {
-  color: #e76f00;
-}
-
-/* Título da página */
-h1 {
-  text-align: center;
-  margin: 25px 0;
-  color: #6a3d12;
-}
-
-/* Card da receita */
-.card {
-  background-color: #fff;
-  border: 2px solid #f4c892;
+/* Container principal */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fffaf3;
+  border: 1px solid #ffd9b3;
   border-radius: 12px;
-  padding: 25px;
-  max-width: 600px;
-  margin: 0 auto 30px auto;
-  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  text-align: center;
 }
 
-.card h2 {
-  margin-bottom: 15px;
-  color: #3d1f00;
-}
-
-.card p {
+/* Logo + Título */
+.logo img {
+  width: 80px;
   margin-bottom: 10px;
+}
+.logo h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #d35400;
+}
+
+/* Informações */
+.info {
+  margin: 15px 0;
   font-size: 1rem;
+  color: #555;
 }
 
-.card h3 {
-  margin-top: 20px;
-  margin-bottom: 10px;
-  color: #e76f00;
+/* Sessões */
+section {
+  text-align: left;
+  margin: 20px 0;
+}
+section h2 {
+  color: #a84300;
+  margin-bottom: 8px;
 }
 
 /* Listas */
 ul,
 ol {
+  margin: 0;
   padding-left: 20px;
-  margin-bottom: 15px;
-}
-
-ul li,
-ol li {
-  margin-bottom: 6px;
+  line-height: 1.6;
 }
 
 /* Botão voltar */
-.btn-voltar {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 10px 15px;
-  background-color: #ff8c42;
-  color: white;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: background-color 0.2s, transform 0.1s;
+.acoes {
+  margin-top: 25px;
 }
-
-.btn-voltar:hover {
-  background-color: #e76f00;
-  transform: scale(1.05);
+.btn.voltar {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #d35400;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.btn.voltar:hover {
+  background: #a84300;
 }
