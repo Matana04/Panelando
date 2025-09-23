@@ -23,13 +23,13 @@ app.use("/css", express.static(path.join(__dirname, "src", "css")));
 
 // Configuração do EJS
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "src")); // pasta onde ficam os .ejs
+app.set("views", path.join(__dirname, "src", "views")); // pasta onde ficam os .ejs
 
 // Rotas principais
 app.use("/", RouterReceita);
 
 // Inicializa o servidor
-const PORT = 3000;
+const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
